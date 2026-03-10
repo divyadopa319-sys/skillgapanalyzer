@@ -1,6 +1,8 @@
 import { GoogleGenAI, Type, Schema } from "@google/genai";
 import type { AnalysisResult } from "./analyzer";
 
+const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+
 const systemPrompt = `You are an expert technical recruiter and resume analyzer. Your task is to analyze a candidate's resume against one or more job descriptions and provide a detailed, structured skill gap analysis.
 
 CRITICAL INSTRUCTIONS:
@@ -79,9 +81,9 @@ const responseSchema: Schema = {
     required: ["overallScore", "categoryScores", "matchedSkills", "missingSkills", "resumeSkills", "jobSkills", "recommendations"]
 };
 
-export async function analyzeResumeWithGemini(apiKey: string, resumeText: string, jobDescriptions: string[]): Promise<AnalysisResult> {
+export async function analyzeResumeWithGemini(resumeText: string, jobDescriptions: string[]): Promise<AnalysisResult> {
     if (!apiKey || apiKey.trim() === "") {
-        throw new Error("API key is missing. Please provide a valid Gemini API key in settings.");
+        throw new Error("Gemini API key is not configured in the environment variables.");
     }
 
     const ai = new GoogleGenAI({ apiKey: apiKey.trim() });

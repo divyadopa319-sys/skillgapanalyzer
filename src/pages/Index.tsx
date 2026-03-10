@@ -10,8 +10,6 @@ import { extractTextFromPDF } from "@/lib/pdfParser";
 import { type AnalysisResult } from "@/lib/analyzer";
 import { analyzeResumeWithGemini } from "@/lib/gemini";
 import { toast } from "sonner";
-import { SettingsModal } from "@/components/SettingsModal";
-import { Settings } from "lucide-react";
 
 const Index = () => {
   const [resumeText, setResumeText] = useState<string>("");
@@ -19,14 +17,6 @@ const Index = () => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [result, setResult] = useState<AnalysisResult | null>(null);
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [apiKey, setApiKey] = useState("");
-
-  // Initialize API key on mount
-  useState(() => {
-    const savedKey = localStorage.getItem("GEMINI_API_KEY");
-    if (savedKey) setApiKey(savedKey);
-  });
 
   const handleFileSelected = async (file: File) => {
     setIsProcessing(true);
@@ -52,15 +42,9 @@ const Index = () => {
       return;
     }
 
-    if (!apiKey) {
-      toast.error("Please configure your Gemini API Key in the Settings first.");
-      setIsSettingsOpen(true);
-      return;
-    }
-
     setIsAnalyzing(true);
     try {
-      const analysis = await analyzeResumeWithGemini(apiKey, resumeText, validJDs);
+      const analysis = await analyzeResumeWithGemini(resumeText, validJDs);
       setResult(analysis);
       toast.success("Analysis complete!");
     } catch (e: any) {
@@ -84,19 +68,8 @@ const Index = () => {
               SkillGap<span className="text-primary">Analyzer</span>
             </h1>
           </div>
-          <div className="flex items-center">
-            <Button variant="ghost" size="icon" onClick={() => setIsSettingsOpen(true)} className="text-muted-foreground hover:text-foreground">
-              <Settings className="w-5 h-5" />
-            </Button>
-          </div>
         </div>
       </header>
-
-      <SettingsModal
-        open={isSettingsOpen}
-        onOpenChange={setIsSettingsOpen}
-        onKeySaved={setApiKey}
-      />
 
       <main className="container max-w-6xl mx-auto px-4 py-8">
         {/* Hero */}
