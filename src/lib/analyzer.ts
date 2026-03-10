@@ -2,6 +2,7 @@ import { TECHNICAL_SKILLS, SOFT_SKILLS, COURSE_RECOMMENDATIONS } from "./skillsD
 
 export interface AnalysisResult {
   overallScore: number;
+  executiveSummary: string;
   categoryScores: { category: string; resumeScore: number; jobScore: number; matchPercent: number }[];
   matchedSkills: string[];
   missingSkills: string[];
@@ -62,7 +63,7 @@ function cosineSimilarity(vecA: number[], vecB: number[]): number {
 
 export function analyzeResume(resumeText: string, jobDescriptions: string[]): AnalysisResult {
   const combinedJD = jobDescriptions.join(" ");
-  
+
   const resumeExtraction = extractSkills(resumeText);
   const jobExtraction = extractSkills(combinedJD);
 
@@ -119,6 +120,7 @@ export function analyzeResume(resumeText: string, jobDescriptions: string[]): An
 
   return {
     overallScore,
+    executiveSummary: "Static analysis does not provide an executive summary. Please use the AI analyzer for detailed feedback.",
     categoryScores,
     matchedSkills,
     missingSkills,

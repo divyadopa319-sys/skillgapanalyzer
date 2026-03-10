@@ -35,6 +35,21 @@ const GapAnalysis = ({ result }: GapAnalysisProps) => {
         </div>
       </motion.div>
 
+      {/* Executive Summary */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.05 }}
+        className="gradient-card border border-border rounded-lg p-6 bg-primary/5"
+      >
+        <h3 className="text-sm font-mono uppercase tracking-wide text-primary mb-3 flex items-center gap-2">
+          Candidate Analysis
+        </h3>
+        <p className="text-sm text-foreground/90 leading-relaxed">
+          {result.executiveSummary}
+        </p>
+      </motion.div>
+
       {/* Category breakdown */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}

@@ -10,6 +10,7 @@ CRITICAL INSTRUCTIONS:
 2. The JSON object MUST perfectly match this TypeScript interface:
 {
   "overallScore": number, // 0-100 overall match percentage
+  "executiveSummary": string, // A detailed 3-4 sentence paragraph explaining the candidate's exact fit, strengths, and missing gaps based strictly on the provided text.
   "categoryScores": [ // Categorize all skills found into logical tech categories 
     {
       "category": string, // E.g., "Frontend", "Backend", "Soft Skills"
@@ -32,12 +33,13 @@ CRITICAL INSTRUCTIONS:
   ]
 }
 
-3. Be SPECIFIC to the user's provided resume. If they have no matching skills, overallScore should be 0. Do not invent skills they don't have. If the resume is completely unrelated, be harsh but accurate.`;
+3. Be SPECIFIC to the user's provided resume. Provide a detailed, brutally honest \`executiveSummary\` explaining exactly why they received their score, what their key strengths are, and what their major gaps are. If they have no matching skills, overallScore should be 0. Do not invent skills they don't have. If the resume is completely unrelated, be harsh but accurate.`;
 
 const responseSchema: Schema = {
     type: Type.OBJECT,
     properties: {
         overallScore: { type: Type.INTEGER, description: "0-100 overall match percentage" },
+        executiveSummary: { type: Type.STRING, description: "A detailed 3-4 sentence explanation of the candidate's overall fit, their main strengths, and primary gaps." },
         categoryScores: {
             type: Type.ARRAY,
             items: {
@@ -78,7 +80,7 @@ const responseSchema: Schema = {
             }
         }
     },
-    required: ["overallScore", "categoryScores", "matchedSkills", "missingSkills", "resumeSkills", "jobSkills", "recommendations"]
+    required: ["overallScore", "executiveSummary", "categoryScores", "matchedSkills", "missingSkills", "resumeSkills", "jobSkills", "recommendations"]
 };
 
 export async function analyzeResumeWithGemini(resumeText: string, jobDescriptions: string[]): Promise<AnalysisResult> {
